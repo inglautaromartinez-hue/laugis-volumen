@@ -1,4 +1,4 @@
-const key='laugis-volumen-offline-v2';
+const key='laugis-volumen-offline-v3';
 const files=['./','./index.html','./engine.js','./vendor/cv.js','./vendor/aruco.js','./photo-geometry.js','./photo.js','./marca-laugis.pdf','./app.js','./style.css','./manifest.webmanifest','./icon180.png','./icon192.png','./icon512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('laugis-volumen-offline-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

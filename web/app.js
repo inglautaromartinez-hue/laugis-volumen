@@ -1,8 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id),num=(v,d=2)=>v.toLocaleString('es-AR',{maximumFractionDigits:d});
-const pages=['inicio','medir','fotos','historial'];
+const pages=['inicio','medir','fotos','historial','tutorial'];
 let raw=null,points=null,ring=[],ground=[],mode='outline',result=null,source='',example=false,view=null,display=null,picking=null;
-function page(){const key=pages.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';pages.forEach(k=>$(k).hidden=k!==key);document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(key==='fotos'?'medir':key)?'page':'false'));window.scrollTo(0,0);if(key==='medir')draw();if(key==='historial')historyList();if(key==='inicio')wire();}
+function page(){const key=pages.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';pages.forEach(k=>$(k).hidden=k!==key);if(key!=='tutorial')$('tutorialPlayer').pause();document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(key==='fotos'?'medir':key)?'page':'false'));window.scrollTo(0,0);if(key==='medir')draw();if(key==='historial')historyList();if(key==='inicio')wire();}
 function go(k){location.hash=k;page();}
 function dialog(title,html){$('dtitle').textContent=title;$('dbody').innerHTML=html;$('dialog').showModal();}
 const instructions='<p>En <strong>Medir con la cámara</strong>, usá una baldosa cuadrada de lado medido o la marca imprimible y colocala fija sobre el mismo piso horizontal que el pie del acopio. Tomá dos o más fotos desde posiciones distintas sin salir de LauGIS.</p><p>Marcá el borde en orden y reconocé la misma cresta o detalle en dos fotos. Agregá muestras donde cambie la pendiente. La app triangula las alturas y calcula el volumen del modelo.</p><p>En LauGIS nativa para iPhone 16 Pro, <strong>Capturar con LiDAR</strong> abre el sensor directamente y permite medir sin marca impresa.</p>';
