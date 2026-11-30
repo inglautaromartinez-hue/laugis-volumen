@@ -53,7 +53,9 @@ final class FieldBook: UIViewController, WKScriptMessageHandler, WKNavigationDel
             let scan = SurveyCapture()
             scan.modalPresentationStyle = .fullScreen
             scan.finished = { [weak self] text in
-                self?.web.callAsyncJavaScript("window.acceptNativeScan(xyz)", arguments: ["xyz": text], in: nil, contentWorld: .page) { _ in }
+                self?.web.callAsyncJavaScript("window.acceptNativeScan(xyz)", arguments: ["xyz": text], in: nil, in: .page) { [weak self] result in
+                    if case .failure = result { self?.notice("No se pudo transferir la captura. Repetí por sectores.") }
+                }
             }
             present(scan, animated: true)
         }
