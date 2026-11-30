@@ -1,0 +1,10 @@
+name: Verificar LauGIS
+on: [push, pull_request]
+jobs:
+  campo:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/volume.test.cjs
+      - name: Compilar aplicación iOS sin firma
+        run: xcodebuild -project ios/LauGIS.xcodeproj -target LauGIS -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO build

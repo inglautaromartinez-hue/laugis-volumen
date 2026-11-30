@@ -1,0 +1,20 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+000000000000000000000001 = { isa = PBXProject; buildConfigurationList = 00000000000000000000000A; compatibilityVersion = "Xcode 14.0"; developmentRegion = es; knownRegions = (es, Base); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003; targets = (000000000000000000000009); };
+000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000004,000000000000000000000005,000000000000000000000003); sourceTree = "<group>"; };
+000000000000000000000003 = { isa = PBXGroup; children = (000000000000000000000006); name = Products; sourceTree = "<group>"; };
+000000000000000000000004 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LauGIS.swift"; sourceTree = "<group>"; };
+000000000000000000000005 = { isa = PBXFileReference; lastKnownFileType = folder; path = "../web"; sourceTree = "<group>"; };
+000000000000000000000006 = { isa = PBXFileReference; lastKnownFileType = wrapper.application; path = "LauGIS.app"; sourceTree = "BUILT_PRODUCTS_DIR"; };
+000000000000000000000010 = { isa = PBXBuildFile; fileRef = 000000000000000000000004; };
+000000000000000000000011 = { isa = PBXBuildFile; fileRef = 000000000000000000000005; };
+000000000000000000000007 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000010); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000008 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000011); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000009 = { isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000B; buildPhases = (000000000000000000000007,000000000000000000000008); buildRules = (); dependencies = (); name = LauGIS; productName = LauGIS; productReference = 000000000000000000000006; productType = "com.apple.product-type.application"; };
+00000000000000000000000A = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000000C,00000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+00000000000000000000000B = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000000E,00000000000000000000000F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+00000000000000000000000C = { isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0;}; name = Debug; };
+00000000000000000000000D = { isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0;}; name = Release; };
+00000000000000000000000E = { isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = ar.evgalab.laugisvolumen; PRODUCT_NAME = LauGIS; TARGETED_DEVICE_FAMILY = 1; INFOPLIST_FILE = Info.plist; CODE_SIGN_STYLE = Automatic; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Debug; };
+00000000000000000000000F = { isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = ar.evgalab.laugisvolumen; PRODUCT_NAME = LauGIS; TARGETED_DEVICE_FAMILY = 1; INFOPLIST_FILE = Info.plist; CODE_SIGN_STYLE = Automatic; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Release; };
+}; rootObject = 000000000000000000000001; }
